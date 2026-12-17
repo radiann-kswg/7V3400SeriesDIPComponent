@@ -73,6 +73,18 @@ LustrousTechnica 7V34 series: ternary logic ICs as DIP-compatible PCB components
 
 ![図8 論理検証用サブモジュール logic/ と値・関数の対応](docs/images/logic_map.png)
 
+## 基板の烙印文字
+
+基板表面の型番には [PenchantManufacture](branding/PenchantManufacture/) の字形を使います。既存8型番の[単色SVG](branding/silkscreen/)を用意しています。例として [7V34AL04P](branding/silkscreen/7V34AL04P.svg) を参照してください。
+
+```sh
+git submodule update --init -- branding/PenchantManufacture
+```
+
+KiCadの基板エディターでSVGをグラフィックとして `F.SilkS` に取り込み、原寸で字間、1番ピン表示、電源表示との間隔を確認します。紋章は意匠が決まるまで予約欄を残します。
+
+**900は配置の見直しが必要です。** 7V34AL900P・7V34IS900Pの仮の1番・28番パッドが現在の型番位置に重なります。[基板ごとの注意点と配置案](hardware/README.md#シルクの配置) を参照してください。
+
 ## 位置づけ
 
 7400sCCP等の他自作CPUとの共存は目的としません。3値ICは将来の3値CPUへつながる独立したファミリとして扱います。
@@ -90,6 +102,9 @@ LustrousTechnica 7V34 series: ternary logic ICs as DIP-compatible PCB components
 │   ├── DESIGN.md
 │   └── datasheets/   # 型番ごとのデータシート
 ├── logic/            # 論理検証用サブモジュール（trit-logic）
+├── branding/
+│   ├── PenchantManufacture/  # 烙印文字の素材（サブモジュール）
+│   └── silkscreen/           # KiCad取込用の単色SVG
 └── hardware/         # 型番ごとのKiCadプロジェクト骨格、BOM（回路は未設計）
 ```
 
@@ -102,7 +117,8 @@ LustrousTechnica 7V34 series: ternary logic ICs as DIP-compatible PCB components
 | KiCad設計データ、ガーバー、BOM | [MIT License](LICENSE) |
 | データシート、組立手順、仕様文書などの文書 | [CC BY 4.0](LICENSE-DOCS.md) |
 | 開発時の会話のペルソナ（[`SOUL.md`](SOUL.md)） | [CC BY-NC 4.0](ROLEPLAY-LICENSE.md) |
-| 烙印（ロゴ・刻印デザイン） | [CC BY-NC](LICENSE-BRANDING.md)（版は烙印デザインの公開前に確定） |
+| PenchantManufactureの字形・組版したSVG | [CC BY 4.0・出典と変更内容](LICENSE-BRANDING.md) |
+| 独自の紋章・ロゴ | [CC BY-NC](LICENSE-BRANDING.md)（版は公開前に確定） |
 
 ## 無保証
 
