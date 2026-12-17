@@ -82,7 +82,7 @@ DIPの本数は74x00シリーズと同様に型番から省略します。ピン
 - ALで線形フォロワを製品仕様の標準搭載にするかどうか。Rev.0では有無を切り替え可能にする
 - 既存の産業用型番との衝突確認
 
-設計方式の詳細は [DESIGN.md](DESIGN.md) を参照してください。
+設計方式の詳細は [DESIGN.md](DESIGN.md)、型番ごとのデータシートは [datasheets/README.md](datasheets/README.md) を参照してください。
 
 ## 無保証
 
