@@ -23,7 +23,7 @@ LustrousTechnica 7V34 series: ternary logic ICs as DIP-compatible PCB components
 | 電源ピン | 右上 |
 | GNDピン | 左下 |
 
-詳細は [docs/SPEC.md](docs/SPEC.md)、試作設計の方式と決定事項は [docs/DESIGN.md](docs/DESIGN.md)、型番ごとのデータシートは [docs/datasheets/README.md](docs/datasheets/README.md) を参照してください。
+詳細は [docs/SPEC.md](docs/SPEC.md)、試作設計の方式と決定事項は [docs/DESIGN.md](docs/DESIGN.md)、型番ごとのデータシートは [docs/datasheets/README.md](docs/datasheets/README.md)、KiCadプロジェクトの骨格は [hardware/README.md](hardware/README.md) を参照してください。
 
 ## 型番体系
 
@@ -67,7 +67,7 @@ LustrousTechnica 7V34 series: ternary logic ICs as DIP-compatible PCB components
 
 7400sCCP等の他自作CPUとの共存は目的としません。3値ICは将来の3値CPUへつながる独立したファミリとして扱います。
 
-## リポジトリ構成（予定）
+## リポジトリ構成
 
 ```text
 .
@@ -79,9 +79,7 @@ LustrousTechnica 7V34 series: ternary logic ICs as DIP-compatible PCB components
 │   ├── SPEC.md
 │   ├── DESIGN.md
 │   └── datasheets/   # 型番ごとのデータシート
-├── hardware/         # 型番ごとのKiCadプロジェクト、ガーバー、BOM、組立手順
-├── symbols/          # KiCad用シンボル
-└── footprints/       # KiCad用フットプリント
+└── hardware/         # 型番ごとのKiCadプロジェクト骨格、BOM（回路は未設計）
 ```
 
 ## ライセンス
