@@ -89,6 +89,12 @@ DIPの本数は74x00シリーズと同様に型番から省略します。ピン
 
 ![図2 端子配置（04・00・02、AL／IS 共通）](images/pinout.png)
 
+## 論理の定義と検証
+
+論理の定義は、サブモジュール `logic/`（[trit-logic](https://github.com/radiann-kswg/trit-logic)）を参照します。L／M／H は `False`／`None`／`True`（JavaScript では `false`／`null`／`true`）に対応し、04 は `not_`、00（NMIN）は `nand`、02（NMAX）は `nor` と照合します。2026-12-17に、04・00・02のAL／IS計6冊の真理値表42行をPython版の関数と照合し、すべて一致しました。表示・入力インターフェース `900` は論理関数を持たないため対象外です。取得は `git submodule update --init logic` です。
+
+![図8 論理検証用サブモジュール logic/ と値・関数の対応](images/logic_map.png)
+
 ## クロック
 
 クロック信号の正式な定義は将来対応とします。現時点の方向性は、最下位／最上位レベルである0V／10Vの2レベル信号です。安定した設計ができてきた段階で改めて確定します。

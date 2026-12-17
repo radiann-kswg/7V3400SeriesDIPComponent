@@ -67,6 +67,12 @@ LustrousTechnica 7V34 series: ternary logic ICs as DIP-compatible PCB components
 - 02（NMAX）のAL／IS
 - 900（表示・入力インターフェース、表示4ch・入力4ch）のAL／IS
 
+## 論理の定義と検証
+
+論理の定義は、サブモジュール `logic/`（[trit-logic](https://github.com/radiann-kswg/trit-logic)）を参照します。L／M／H は `False`／`None`／`True`（JavaScript では `false`／`null`／`true`）に対応し、04 は `not_`、00（NMIN）は `nand`、02（NMAX）は `nor` と照合します。取得は `git submodule update --init logic` です。
+
+![図8 論理検証用サブモジュール logic/ と値・関数の対応](docs/images/logic_map.png)
+
 ## 位置づけ
 
 7400sCCP等の他自作CPUとの共存は目的としません。3値ICは将来の3値CPUへつながる独立したファミリとして扱います。
@@ -83,6 +89,7 @@ LustrousTechnica 7V34 series: ternary logic ICs as DIP-compatible PCB components
 │   ├── SPEC.md
 │   ├── DESIGN.md
 │   └── datasheets/   # 型番ごとのデータシート
+├── logic/            # 論理検証用サブモジュール（trit-logic）
 └── hardware/         # 型番ごとのKiCadプロジェクト骨格、BOM（回路は未設計）
 ```
 
