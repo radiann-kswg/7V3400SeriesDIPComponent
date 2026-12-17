@@ -23,11 +23,15 @@ LustrousTechnica 7V34 series: ternary logic ICs as DIP-compatible PCB components
 | 電源ピン | 右上 |
 | GNDピン | 左下 |
 
+![図1 論理レベルと判定しきい値](docs/images/levels.png)
+
 詳細は [docs/SPEC.md](docs/SPEC.md)、試作設計の方式と決定事項は [docs/DESIGN.md](docs/DESIGN.md)、型番ごとのデータシートは [docs/datasheets/README.md](docs/datasheets/README.md)、KiCadプロジェクトの骨格は [hardware/README.md](hardware/README.md) を参照してください。
 
 ## 型番体系
 
 型番は `7V34` ＋ 実装方式記号 ＋ ロジック番号 ＋ `P` です。DIPの本数は74x00シリーズと同様に型番から省略し、ピン数はデータシートとピン配置図で明示します。
+
+![図7 型番の読み方と番号枠](docs/images/part_number.png)
 
 - `AL`: 純多値方式。`ALpha` の略。信号が最初から最後まで多値電圧で進む
 - `IS`: 実用方式。内部は二値符号化で処理し、出力で多値電圧を再生する。命名は自創作「アンオースドロジカ」の `7274IS` と同じ
