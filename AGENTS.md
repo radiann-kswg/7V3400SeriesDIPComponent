@@ -24,6 +24,27 @@
 - 発注・購入はラジアンの承認なしに行わないでください。
 - 価格・在庫・納期は一次資料で確認し、確認日を添えてください。未確認のものは未確認と明記してください。
 
+## ロジック番号の混同レビュー
+
+- ロジック番号を新規に割り当てる際は、既存のDIP ICの型番・シリーズ番号（7400シリーズ、4000シリーズ、メモリ、マイコン、その他主要なDIP ICファミリ）と混同しないか恒常的にレビューしてください。
+- 混同の恐れがある番号は避けるか、`5M00` のような例外表記で代用してください。4500番台は4000シリーズ系CMOS（例: CD4503、CD4511）と重複するため使わず、拡張演算系は `5M00` 番台で代用します。
+- 確認した範囲と出典を、割り当てを決めた文書に残してください。網羅的に確認できていない範囲は未確認と明記し、混同がないと断定しないでください。
+
+### 初回点検（2026-12-17、網羅的ではない）
+
+| 枠 | 気付いた既存番号 | 扱い |
+|---|---|---|
+| 900番台 | Fairchild 9XXX系TTL、MM74C901、74FR900 | 個別番号ごとに確認する。`900` は割り当て済みだが、901以降は特に注意する |
+| 1800番台 | RCA CDP1800系COSMAC、CDP1802（40ピンDIP） | 1801、1802など既存番号との混同に注意する |
+| 2700番台 | 2708、2716などEPROM | メモリICと混同しやすい。個別番号ごとに確認する |
+| 3600番台 | KR3600／AY-5-3600キーボードエンコーダROM（40ピンDIP） | `3600` そのものを含め注意する |
+| 5M00番台 | 4500番台の4000シリーズ系CMOSを避けるための例外表記 | Mを含む表記の既存例は未確認。割り当て時に確認する |
+| 5400番台 | SN5400など軍用温度範囲の54系TTL | 7400系と番号が対応するため、混同の恐れが大きい |
+| 6300番台 | MMI 6300-1 PROM、CY7C630xx系マイコン | 個別番号ごとに確認する |
+| 7200番台 | IDT7200／7201／7202 FIFO（DIP品あり） | 7200、7201、7202など既存番号との混同に注意する |
+
+出典の例: [RCA CDP1800系ガイド](https://archive.org/stream/RCA-MPG-180BCosmacMicroprocessorProductGuideOCR/RCA-MPG-180BCosmacMicroprocessorProductGuideOCR_djvu.txt)、[AMD 2708／2716 EPROMのDIP品一覧](https://www.pdp-11.de/wp-content/uploads/2018/06/unipak2b.txt)、[KR3600仕様](http://telcontar.net/KBK/SMC/docs/SMC%20KR3600-XX,ST,STD,PRO%20specifications.pdf)、[ITT 54/74系カタログ](https://dn711209.ca.archive.org/0/items/bitsavers_ittdataBootorProductCatalog_54440015/1974_ITT_Semiconductor_Product_Catalog_djvu.txt)、[MMI Bipolar LSI Databook](https://archive.org/stream/MonolithicMemories-MMI-BipolarLSI1982DatabookOCR/MonolithicMemories-MMI-BipolarLSI1982DatabookOCR_djvu.txt)、[IDT7200/7201/7202データシート](https://www.renesas.com/jp/ja/document/dst/720072017202-datasheet)。確認範囲は上記の例に限られ、網羅的な調査ではありません。
+
 ## 文書とデータシート
 
 - データシートや文書の体裁では、`emil-design-eng` とPDFドキュメント制作の作法を活用してください。

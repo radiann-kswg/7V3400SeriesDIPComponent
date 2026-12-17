@@ -54,6 +54,8 @@ LustrousTechnica 7V34 series: ternary logic ICs as DIP-compatible PCB components
 | 6300番台 | バス、MMIO、システム制御系 |
 | 7200番台 | CPU級・システム級の機能。7274オートマトンや7400シリーズへの目配せも置ける |
 
+4500番台を避けて `5M00` 番台で代用するのは、4000シリーズ系CMOSと重複するためです。ロジック番号の新規割り当てでは、既存DIP IC番号との混同を恒常的にレビューします。
+
 ## 最初の試作範囲
 
 - 04（インバータ）のAL／IS
