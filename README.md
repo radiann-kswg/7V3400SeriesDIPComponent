@@ -4,7 +4,7 @@ LustrousTechnica 7V34 series: ternary logic ICs as DIP-compatible PCB components
 
 ラストラステクニカ・インストゥルメントの3値論理IC基板 `7V34` 系列です。小さなPCB基板をDIP互換部品として扱い、7400シリーズや4000シリーズのようなロジックICとして使える形を目指します。
 
-4値系は別規格として、[7V4400SeriesDIPComponent](https://github.com/radiann-kswg/7V4400SeriesDIPComponent) で展開します。
+4値系は別規格として [7V4400SeriesDIPComponent](https://github.com/radiann-kswg/7V4400SeriesDIPComponent) で、5値系は [7V5400SeriesDIPComponent](https://github.com/radiann-kswg/7V5400SeriesDIPComponent) で展開します。
 
 ## 現在の状態
 
