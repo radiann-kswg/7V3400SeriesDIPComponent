@@ -90,6 +90,7 @@ LustrousTechnica 7V34 series: ternary logic ICs as DIP-compatible PCB components
 |---|---|
 | KiCad設計データ、ガーバー、BOM | [MIT License](LICENSE) |
 | データシート、組立手順、仕様文書などの文書 | [CC BY 4.0](LICENSE-DOCS.md) |
+| 開発時の会話のペルソナ（[`SOUL.md`](SOUL.md)） | [CC BY-NC 4.0](ROLEPLAY-LICENSE.md) |
 | 烙印（ロゴ・刻印デザイン） | [CC BY-NC](LICENSE-BRANDING.md)（版は烙印デザインの公開前に確定） |
 
 ## 無保証
