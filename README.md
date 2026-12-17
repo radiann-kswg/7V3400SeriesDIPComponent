@@ -23,7 +23,7 @@ LustrousTechnica 7V34 series: ternary logic ICs as DIP-compatible PCB components
 | 電源ピン | 右上 |
 | GNDピン | 左下 |
 
-詳細は [docs/SPEC.md](docs/SPEC.md) を参照してください。
+詳細は [docs/SPEC.md](docs/SPEC.md)、試作設計の方式と決定事項は [docs/DESIGN.md](docs/DESIGN.md) を参照してください。
 
 ## 型番体系
 
@@ -58,7 +58,8 @@ LustrousTechnica 7V34 series: ternary logic ICs as DIP-compatible PCB components
 ├── LICENSE-DOCS.md
 ├── LICENSE-BRANDING.md
 ├── docs/
-│   └── SPEC.md
+│   ├── SPEC.md
+│   └── DESIGN.md
 ├── datasheets/       # 型番ごとのデータシート
 ├── hardware/         # 型番ごとのKiCadプロジェクト、ガーバー、BOM、組立手順
 ├── symbols/          # KiCad用シンボル
