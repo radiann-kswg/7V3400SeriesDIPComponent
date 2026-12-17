@@ -1,2 +1,29 @@
 Reference,Value,Footprint,Quantity,Manufacturer,PartNumber,Notes
-J1,DIP pin frame,TBD,1,,,Skeleton only; pin header/socket TBD
+J1,DIP pin frame,PinHeader_2x07_P2.54mm_Vertical,1,,,Candidate; pin header or round pins TBD; row spacing 7.62mm
+Q0,AO3401A,SOT-23,1,,AO3401A,Candidate; reverse-polarity protection; manufacturer TBD; price/stock unconfirmed
+Q1,AO3401A,SOT-23,1,,AO3401A,Candidate; V10 pass MOSFET; manufacturer TBD; price/stock unconfirmed
+QP1-QP6,BSS84,SOT-23,6,,BSS84,Candidate; PMOS; manufacturer TBD; price/stock unconfirmed
+QN1-QN6,BSS138,SOT-23,6,,BSS138,Candidate; NMOS; manufacturer TBD; price/stock unconfirmed
+RP1-RP6,2.2k 1%,R_0805,6,,,Standard value; 1.0k/4.7k comparison possible
+RN1-RN6,2.2k 1%,R_0805,6,,,Standard value; 1.0k/4.7k comparison possible
+RIN1-RIN6,220,R_0805,6,,,Candidate; input series resistor
+ROUT1-ROUT6,10,R_0805,6,,,Candidate; follower output resistor; 0 ohm option
+D1-D6,BAV99,SOT-23,6,,BAV99,Candidate; input clamp; pinout TBD; price/stock unconfirmed
+U1,TLV2372,SOIC-8,1,,TLV2372,Candidate; V10 error amplifier; package TBD; price/stock unconfirmed
+U2-U3,OPA4197,SOIC-14,2,,OPA4197,Candidate; 6ch follower plus 2ch termination; package TBD; price/stock unconfirmed
+U4,TL431B,SOT-23,1,,TL431B,Candidate; 0.5% shunt reference; pinout depends on package; price/stock unconfirmed
+RREF,4.7k,R_0805,1,,,Candidate; TL431 bias resistor
+RDIV1,30k 0.1%,R_0805,1,,,Candidate; V10 divider upper
+RDIV2,10k 0.1%,R_0805,1,,,Candidate; V10 divider lower
+RGATE,1k,R_0805,1,,,Candidate; V10 pass gate resistor
+RGS,100k,R_0805,1,,,Candidate; V10 pass gate-source resistor
+DZ1,10V Zener,SOD-123,1,,,Candidate; V10 pass gate-source clamp; part TBD
+RQ0A,47k,R_0805,1,,,Candidate; reverse-protection gate divider
+RQ0B,47k,R_0805,1,,,Candidate; reverse-protection gate divider
+C1,100nF,C_0805,1,,,VDD_INT decoupling; voltage rating TBD
+C2,10uF,C_0805,1,,,Candidate; V10 stabilization; value TBD
+C3,100nF,C_0805,1,,,V10 decoupling; voltage rating TBD
+C4-C5,100nF,C_0805,2,,,Follower supply decoupling; voltage rating TBD
+JP1-JP6,Solder jumper CORE/BUF,SolderJumper_3,6,,,Rev.0 follower selection
+JP_V10,Solder jumper INT/EXT,SolderJumper_3,1,,,Rev.0 V10 source selection
+TP1-TP4,Test point,TestPoint,4,,,VDD_INT/V10/GND/CORE1
