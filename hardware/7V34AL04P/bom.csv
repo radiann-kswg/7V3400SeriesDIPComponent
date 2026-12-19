@@ -12,6 +12,10 @@ D1-D6,BAV99,SOT-23,6,,BAV99,Candidate; input clamp; pinout TBD; price/stock unco
 U1,TLV2372,SOIC-8,1,,TLV2372,Candidate; V10 error amplifier; package TBD; price/stock unconfirmed
 U2-U3,OPA4197,SOIC-14,2,,OPA4197,Candidate; 6ch follower plus 2ch termination; package TBD; price/stock unconfirmed
 U4,TL431B,SOT-23,1,,TL431B,Candidate; 0.5% shunt reference; pinout depends on package; price/stock unconfirmed
+U5-U6,TBD,TBD,2,,,Candidate quad amplifiers for six gain stages plus Vmid buffer and one spare channel. Part and supply bypass TBD
+RF1-RF6,9k,TBD,6,,,Candidate feedback resistors. Tolerance TBD
+RG1-RG6,20k,TBD,6,,,Candidate gain resistors to buffered Vmid. Tolerance TBD
+RM1-RM2,TBD,TBD,2,,,Candidate matched V10 divider for Vmid. Values TBD
 RREF,4.7k,R_0805,1,,,Candidate; TL431 bias resistor
 RDIV1,30k 0.1%,R_0805,1,,,Candidate; V10 divider upper
 RDIV2,10k 0.1%,R_0805,1,,,Candidate; V10 divider lower

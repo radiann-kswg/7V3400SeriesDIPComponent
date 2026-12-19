@@ -1,0 +1,59 @@
+7V34AL04P/00P/02P Rev.0 - static input-stage comparison, one gate per type
+* Same illustrative LEVEL 1 fit as 7V34AL04P/core.cir Case 2.
+* Ideal V10, midpoint and amplifier. Historical clip limit only.
+.param swap=0 clip=12 r=2200
+.temp 25
+V10 rail 0 10
+Vin x 0 0
+Vfixed f 0 0
+Bx gx 0 V=max(0,min({clip},5+1.45*(v(x)-5)))
+Bf gf 0 V=max(0,min({clip},5+1.45*(v(f)-5)))
+Ba a 0 V={(1-swap)*v(gx)+swap*v(gf)}
+Bb b 0 V={(1-swap)*v(gf)+swap*v(gx)}
+.model mn nmos level=1 vto={1.3-sqrt(0.002/0.08)} kp=0.08
+.model mp pmos level=1 vto={-1.4+sqrt(0.002/0.02)} kp=0.02
+* Each discrete body follows its own source. A is upper in both stacks.
+Mp04 p04 gx rail rail mp w=10u l=10u
+Mn04 n04 gx 0 0 mn w=10u l=10u
+Rp04 p04 y04 {r}
+Rn04 y04 n04 {r}
+Mp00a p00 a rail rail mp w=10u l=10u
+Mp00b p00 b rail rail mp w=10u l=10u
+Mn00a n00 a s00 s00 mn w=10u l=10u
+Mn00b s00 b 0 0 mn w=10u l=10u
+Rp00 p00 y00 {r}
+Rn00 y00 n00 {r}
+Mp02a s02 a rail rail mp w=10u l=10u
+Mp02b p02 b s02 s02 mp w=10u l=10u
+Mn02a n02 a 0 0 mn w=10u l=10u
+Mn02b n02 b 0 0 mn w=10u l=10u
+Rp02 p02 y02 {r}
+Rn02 y02 n02 {r}
+.control
+foreach fixed 0 5 10
+  alter Vfixed = $fixed
+  dc Vin 0 10 5
+  print v(f) v(y04) v(y00) v(y02)
+end
+foreach side 0 1
+  alterparam swap = $side
+  reset
+  foreach sweep 0 10
+    setplot const
+    let stop = 10 - $sweep
+    let step = (5 - $sweep)/5000
+    echo swap=$side start=$sweep
+    alter Vfixed = 10
+    dc Vin $sweep $&stop $&step
+    meas dc t1_04 find v(x) when v(y04)=7.5 cross=1
+    meas dc t2_04 find v(x) when v(y04)=2.5 cross=1
+    meas dc t1_00 find v(x) when v(y00)=7.5 cross=1
+    meas dc t2_00 find v(x) when v(y00)=2.5 cross=1
+    alter Vfixed = 0
+    dc Vin $sweep $&stop $&step
+    meas dc t1_02 find v(x) when v(y02)=7.5 cross=1
+    meas dc t2_02 find v(x) when v(y02)=2.5 cross=1
+  end
+end
+.endc
+.end
