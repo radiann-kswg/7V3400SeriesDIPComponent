@@ -27,6 +27,14 @@
 - 電気的特性では、目標値・見積もりと実測値を分けます。実測欄の「未測定」は、まだ値がないことを示します。
 - 共通仕様は [../SPEC.md](../SPEC.md)、試作設計の方式と決定事項は [../DESIGN.md](../DESIGN.md) を参照してください。
 
+## 真理値の照合記録
+
+[logic-check.csv](logic-check.csv) は04・00・02各AL／ISの入力・期待値・条件・結果を1組にした検証記録です。期待値の正本は各データシート4章です。出力から期待値を逆算せず、改訂時には正本を先に確認して同じ入力キーで再照合します。04だけBは空欄、Mは常に有効です。条件 `nominal_static_model` は公称定常入力での論理モデルです。電気特性、過渡、実測を含みません。
+
+2026-12-19、DIP `2592f09`、logic `ec164e0`。Node.js 24.16.0の `npm --prefix ./logic test` は36件、Python 3.12.10の `logic/` での `python -B -m unittest discover -s tests` は7件合格。各表の入力重複、網羅、平衡値、電圧を確認し、[検証手順](../../AGENTS.md#論理の設計変更レビュー) のNode.js評価器と `logic/python/trit_logic.py` の `not_`、`nand`、`nor` が42行全てで一致しました。
+
+[回路の仕様モデル](../../hardware/logic-check.wl) はDIPルートで `wolframscript -file hardware/logic-check.wl` 相当の評価を行います。今回はWolfram Language 15.0.1の評価器へCSV先頭4列のデータを直接与えました。ALの導通網とISの各境界・選択を比較し、不一致・選択異常は0件です。42行は各回路への展開で延べ180条件に相当します。00と02を交換する対照試験は9組中6組で差があり、最初は(L,M)で00のHに対し02はMです。未実装の各回路の独立した配線検査は含みません。
+
 ## 文書デザインとPDF化の方針
 
 Markdownを編集可能な正本とし、後でClaude Designで清書してPDF化する前提です。PDFは固定レイアウトの配布・印刷用とし、内容の修正はMarkdown正本へ戻してから再生成します。
