@@ -1,0 +1,46 @@
+7V34AL04P Rev.0 - illustrative core only, not vendor models
+* V10 ideal. The two 1 mA gate voltages are independent parameters.
+* Illustrative LEVEL=1: VTO = |VGS at 1mA| - sqrt(2*1mA/KP), W/L=1.
+.param vn=1.3 vp=1.4 r=2200
+.temp 25
+Vrail v10 0 10
+Vin a 0 0
+.model mn nmos level=1 vto={vn-sqrt(0.002/0.08)} kp=0.08
+.model mp pmos level=1 vto={-vp+sqrt(0.002/0.02)} kp=0.02
+Mp pu a v10 v10 mp w=10u l=10u
+Mn pd a 0 0 mn w=10u l=10u
+Rp pu core {r}
+Rn core pd {r}
+* Separate ideal Thevenin step, end level, no DC load or follower.
+Vstep drive 0 pulse(0 10 1n 10p 10p 12u 30u)
+R100 drive y100 {r}
+R500 drive y500 {r}
+C100 y100 0 100p
+C500 y500 0 500p
+.control
+foreach n 0.8 1.5
+  foreach p 0.8 2.0
+    alterparam vn = $n
+    alterparam vp = $p
+    reset
+    echo Vn=$n Vp=$p
+    dc Vin 0 10 0.001
+    meas dc low_up find v(a) when v(core)=7.5 fall=1
+    meas dc high_up find v(a) when v(core)=2.5 fall=1
+    meas dc mid find v(core) at=5
+    dc Vin 10 0 -0.001
+    meas dc low_down find v(a) when v(core)=7.5 rise=1
+    meas dc high_down find v(a) when v(core)=2.5 rise=1
+  end
+end
+foreach res 1000 2200 4700
+  alterparam r = $res
+  reset
+  echo R=$res
+  tran 1n 10u
+  meas tran t100 trig v(drive) val=5 rise=1 targ v(y100) val=5 rise=1
+  meas tran t500 trig v(drive) val=5 rise=1 targ v(y500) val=5 rise=1
+  meas tran settle500 trig v(drive) val=5 rise=1 targ v(y500) val=9.75 rise=1
+end
+.endc
+.end
