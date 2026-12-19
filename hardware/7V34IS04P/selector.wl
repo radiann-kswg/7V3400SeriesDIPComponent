@@ -5,8 +5,9 @@ Module[{rows, expected, code, taps, level, states, checks, paths, swap},
  expected = Cases[rows, {"7V34IS04P", a_, _, y_, ___} :> {a, y}];
  states = {"L", "M", "H"};
  If[Sort[First /@ expected] =!= Sort[states], Return[$Failed]];
- code[a_] := With[{v = Switch[a, "L", 0, "M", 5, "H", 10]},
-   Boole /@ {v > 5/2, v > 15/2}];
+ (* The lower and upper thresholds separate adjacent nominal levels.
+    Only their ordering is needed for this static selector test. *)
+ code[a_] := Boole /@ {a != "L", a == "H"};
  (* B selects L or the A switch output. Tap order is L,M,H. *)
  taps[{a_, b_}] := {b, (1 - b) a, (1 - b) (1 - a)};
  level[bits_] := Pick[states, taps[bits], 1];
