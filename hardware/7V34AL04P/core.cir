@@ -1,16 +1,22 @@
 7V34AL04P Rev.0 - illustrative core only, not vendor models
-* V10 ideal. The two 1 mA gate voltages are independent parameters.
-* Illustrative LEVEL=1: VTO = |VGS at 1mA| - sqrt(2*1mA/KP), W/L=1.
+* Ideal rails. G=1: direct. G=1.45: clipped DC input amplifier.
+* fit=0: BSS138/BSS84 @ 1mA. fit=1: 2N7002/BSS84AK @ 250uA.
+* Same assumed KP in both pairs, not measured transfer curves.
+* LEVEL=1: |VTO| = |VGS at Itest| - sqrt(2*Itest/KP), W/L=1.
+.param fit=0 gain=1 pivot=5 vdd=12 rail=10
+.param twice_i={0.002-0.0015*fit}
 .param vn=1.3 vp=1.4 r=2200
 .temp 25
-Vrail v10 0 10
+.param skew=0
+Vrail v10 0 {rail}
+Binput gate 0 V=max(0,min({vdd},{pivot}+{gain}*(v(a)-{pivot})))
 Vin a 0 0
-.model mn nmos level=1 vto={vn-sqrt(0.002/0.08)} kp=0.08
-.model mp pmos level=1 vto={-vp+sqrt(0.002/0.02)} kp=0.02
-Mp pu a v10 v10 mp w=10u l=10u
-Mn pd a 0 0 mn w=10u l=10u
-Rp pu core {r}
-Rn core pd {r}
+.model mn nmos level=1 vto={vn-sqrt(twice_i/0.08)} kp=0.08
+.model mp pmos level=1 vto={-vp+sqrt(twice_i/0.02)} kp=0.02
+Mp pu gate v10 v10 mp w=10u l=10u
+Mn pd gate 0 0 mn w=10u l=10u
+Rp pu core {r*(1+skew)}
+Rn core pd {r*(1-skew)}
 * Separate ideal Thevenin step, end level, no DC load or follower.
 Vstep drive 0 pulse(0 10 1n 10p 10p 12u 30u)
 R100 drive y100 {r}
@@ -18,19 +24,48 @@ R500 drive y500 {r}
 C100 y100 0 100p
 C500 y500 0 500p
 .control
-foreach n 0.8 1.5
-  foreach p 0.8 2.0
-    alterparam vn = $n
-    alterparam vp = $p
-    reset
-    echo Vn=$n Vp=$p
-    dc Vin 0 10 0.001
-    meas dc low_up find v(a) when v(core)=7.5 fall=1
-    meas dc high_up find v(a) when v(core)=2.5 fall=1
-    meas dc mid find v(core) at=5
-    dc Vin 10 0 -0.001
-    meas dc low_down find v(a) when v(core)=7.5 rise=1
-    meas dc high_down find v(a) when v(core)=2.5 rise=1
+* 0 direct, 1 substitute, 2 amplifier
+foreach mode 0 1 2
+  set ns = ( 0.8 1.5 )
+  set ps = ( 0.8 2.0 )
+  alterparam fit = 0
+  alterparam gain = 1
+  if $mode = 1
+    alterparam fit = 1
+    set ns = ( 1.0 2.5 )
+    set ps = ( 1.1 2.1 )
+  end
+  if $mode = 2
+    alterparam gain = 1.45
+  end
+  foreach n $ns
+    foreach p $ps
+      alterparam vn = $n
+      alterparam vp = $p
+      reset
+      echo Case=$mode Vn=$n Vp=$p
+      dc Vin 0 10 0.001
+      meas dc low_up find v(a) when v(core)=7.5 fall=1
+      meas dc high_up find v(a) when v(core)=2.5 fall=1
+      meas dc h_out find v(core) at=0
+      meas dc mid find v(core) at=5
+      * Reapply the unloaded transfer at 1mV resolution.
+      foreach idx 0 5000 10000
+        let y = v(core)[$idx]
+        repeat 2
+          let y = v(core)[floor(y*1000+0.5)]
+        end
+        let stage3 = y
+        repeat 2
+          let y = v(core)[floor(y*1000+0.5)]
+        end
+        echo input_mV=$idx stage3=$&stage3 stage5=$&y
+      end
+      dc Vin 10 0 -0.001
+      meas dc l_out find v(core) at=10
+      meas dc low_down find v(a) when v(core)=7.5 rise=1
+      meas dc high_down find v(a) when v(core)=2.5 rise=1
+    end
   end
 end
 foreach res 1000 2200 4700
@@ -41,6 +76,37 @@ foreach res 1000 2200 4700
   meas tran t100 trig v(drive) val=5 rise=1 targ v(y100) val=5 rise=1
   meas tran t500 trig v(drive) val=5 rise=1 targ v(y500) val=5 rise=1
   meas tran settle500 trig v(drive) val=5 rise=1 targ v(y500) val=9.75 rise=1
+end
+* Amplifier sensitivity. Pair supply and ideal V10, pivot tracks V10/2.
+alterparam r = 2200
+foreach supply 10.8 12 13.2
+  alterparam vdd = $supply
+  let vref = 10 + ($supply - 12)/12
+  let halfref = vref/2
+  alterparam rail = $&vref
+  alterparam pivot = $&halfref
+  foreach g 1.44 1.46
+    alterparam gain = $g
+    foreach dr -0.01 0.01
+      alterparam skew = $dr
+      foreach n 0.8 1.5
+        alterparam vn = $n
+        foreach p 0.8 2
+          alterparam vp = $p
+          reset
+          foreach t -20 25 70
+            set temp = $t
+            echo stress $supply $g $dr $n $p $t
+            dc Vin 0 10 0.005
+            meas dc t1 find v(a) when v(core)=7.5 fall=1
+            meas dc t2 find v(a) when v(core)=2.5 fall=1
+            meas dc vm find v(core) at=5
+            destroy $curplot
+          end
+        end
+      end
+    end
+  end
 end
 .endc
 .end
