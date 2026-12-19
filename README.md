@@ -19,7 +19,7 @@ LustrousTechnica 7V34 series: ternary logic ICs as DIP-compatible PCB components
 | ISの判定しきい値 | 2.5 V / 7.5 V |
 | ALの入力 | 公称0／5／10 Vで評価。実際の遷移点は未測定 |
 | 出力レベル誤差 | 定格負荷時 ±0.25V以内 |
-| ノイズマージン | 約2.25 Vが目標。[ALの遷移点と実効値の試算](docs/DESIGN.md#入力仕様の定義) を参照 |
+| ノイズマージン | ISは約2.25 V、ALは各側1.5 V以上が目標。[ALの遷移点と判定案](docs/DESIGN.md#入力仕様の定義) を参照 |
 | 基板形状 | 列間隔7.62mm、2.54mmピッチ、幅20 mm以下、長さはDIP28相当まで |
 | 電源ピン | 右上 |
 | GNDピン | 左下 |
