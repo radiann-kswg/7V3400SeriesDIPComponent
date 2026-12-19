@@ -1,0 +1,58 @@
+7V34AL04P Rev.0 - amplifier/follower timing sensitivity, not a vendor model
+* Six 20ns transitions: LM MH HM ML LH HL. Zero external DC load.
+* G=1.45, ideal 5V pivot. Approximate OPA by a rate-limited 1-pole.
+* 1nF state, gm=0.06283 S/G, Imax=20mA -> 10MHz/G and 20V/us.
+.param vdd=12 cload=100p series=220
+.temp 25
+Vin a 0 pwl(0 0 1u 0 1.02u 5 3u 5 3.02u 10 5u 10 5.02u 5
++ 7u 5 7.02u 0 9u 0 9.02u 10 11u 10 11.02u 0)
+Rin a b {series}
+Cin b 0 11p
+Btarget target 0 V=max(0,min({vdd},5+1.45*(v(b)-5)))
+Bamp 0 x I=max(-20m,min(20m,0.06283/1.45*(v(target)-v(x))))
+Camp x 0 1n
+* Gates isolated from the model pole. No Miller or protection conduction.
+Ex drive 0 x 0 1
+Rgate drive gate 47
+Cgate gate 0 52p
+Vrail v10 0 10
+.model mn nmos level=1 vto={1.3-sqrt(0.002/0.08)} kp=0.08
+.model mp pmos level=1 vto={-1.4+sqrt(0.002/0.02)} kp=0.02
+Mp pu gate v10 v10 mp w=10u l=10u
+Mn pd gate 0 0 mn w=10u l=10u
+Rp pu core 2.2k
+Rn core pd 2.2k
+Ccore core 0 8p
+Bbuf 0 buf I=max(-20m,min(20m,0.06283*(v(core)-v(buf))))
+Cbuf buf 0 1n
+Ey out 0 buf 0 1
+Rout out y 10
+Cl y 0 {cload}
+.control
+foreach rs 220 2200
+  alterparam series = $rs
+  foreach supply 10.8 12 13.2
+    alterparam vdd = $supply
+    foreach cap 100p 500p 550p
+      alterparam cload = $cap
+      reset
+      echo series=$rs supply=$supply load=$cap
+      tran 1n 13u
+      meas tran t_lm trig v(a) val=2.5 td=1u rise=1 targ v(y) val=7.5 td=1u fall=1
+      meas tran band_lm trig v(a) val=2.5 td=1u rise=1 targ v(y) val=5.25 td=1u fall=1
+      meas tran t_mh trig v(a) val=7.5 td=3u rise=1 targ v(y) val=2.5 td=3u fall=1
+      meas tran band_mh trig v(a) val=7.5 td=3u rise=1 targ v(y) val=0.25 td=3u fall=1
+      meas tran t_hm trig v(a) val=7.5 td=5u fall=1 targ v(y) val=2.5 td=5u rise=1
+      meas tran band_hm trig v(a) val=7.5 td=5u fall=1 targ v(y) val=4.75 td=5u rise=1
+      meas tran t_ml trig v(a) val=2.5 td=7u fall=1 targ v(y) val=7.5 td=7u rise=1
+      meas tran band_ml trig v(a) val=2.5 td=7u fall=1 targ v(y) val=9.75 td=7u rise=1
+      meas tran t_lh trig v(a) val=5 td=9u rise=1 targ v(y) val=5 td=9u fall=1
+      meas tran band_lh trig v(a) val=5 td=9u rise=1 targ v(y) val=0.25 td=9u fall=1
+      meas tran t_hl trig v(a) val=5 td=11u fall=1 targ v(y) val=5 td=11u rise=1
+      meas tran band_hl trig v(a) val=5 td=11u fall=1 targ v(y) val=9.75 td=11u rise=1
+      destroy $curplot
+    end
+  end
+end
+.endc
+.end
