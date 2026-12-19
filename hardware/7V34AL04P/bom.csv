@@ -8,7 +8,7 @@ RP1-RP6,2.2k 1%,R_0805,6,,,Standard value; 1.0k/4.7k comparison possible
 RN1-RN6,2.2k 1%,R_0805,6,,,Standard value; 1.0k/4.7k comparison possible
 RIN1-RIN6,220,R_0805,6,,,Candidate; input series resistor
 ROUT1-ROUT6,10,R_0805,6,,,Candidate; follower output resistor; 0 ohm option
-D1-D6,BAV99,SOT-23,6,,BAV99,Candidate; input clamp; pinout TBD; price/stock unconfirmed
+D1-D6,BAV99,SOT-23,6,,BAV99,Candidate input clamp to V10 and GND. Verify pinout; price/stock unconfirmed
 U1,TLV2372,SOIC-8,1,,TLV2372,Candidate; V10 error amplifier; package TBD; price/stock unconfirmed
 U2-U3,OPA4197,SOIC-14,2,,OPA4197,Candidate; 6ch follower plus 2ch termination; package TBD; price/stock unconfirmed
 U4,TL431B,SOT-23,1,,TL431B,Candidate; 0.5% shunt reference; pinout depends on package; price/stock unconfirmed
@@ -28,6 +28,6 @@ C1,100nF,C_0805,1,,,VDD_INT decoupling; voltage rating TBD
 C2,10uF,C_0805,1,,,Candidate; V10 stabilization; value TBD
 C3,100nF,C_0805,1,,,V10 decoupling; voltage rating TBD
 C4-C5,100nF,C_0805,2,,,Follower supply decoupling; voltage rating TBD
-JP1-JP6,Solder jumper CORE/BUF,SolderJumper_3,6,,,Rev.0 follower selection
-JP_V10,Solder jumper INT/EXT,SolderJumper_3,1,,,Rev.0 V10 source selection
+JP1-JP6,Solder jumper CORE/BUF,SolderJumper_3,6,,,BUF normal. CORE for comparison only
+JP_V10,Solder jumper INT/EXT,SolderJumper_3,1,,,INT normal. EXT for evaluation only
 TP1-TP4,Test point,TestPoint,4,,,VDD_INT/V10/GND/CORE1
