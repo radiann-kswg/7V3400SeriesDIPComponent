@@ -8,7 +8,7 @@ LustrousTechnica 7V34 series: ternary logic ICs as DIP-compatible PCB components
 
 ## 現在の状態
 
-構想・試作設計段階です。基板設計、試作、実測はまだ行われていません。本リポジトリに記載する電気的数値は設計目標であり、実測値や保証値ではありません。
+構想・試作設計段階です。[AL04の入力段・負荷・保護](hardware/7V34AL04P/DESIGN.md) と [IS04の出力選択](hardware/7V34IS04P/DESIGN.md) を簡易モデルで比較しています。KiCadは骨格のみで、試作・実測は未実施です。設計目標や解析値は保証値ではありません。
 
 ## 電気的仕様の目標
 
@@ -106,7 +106,7 @@ KiCadの基板エディターでSVGをグラフィックとして `F.SilkS` に�
 ├── branding/
 │   ├── PenchantManufacture/  # 烙印文字の素材（サブモジュール）
 │   └── silkscreen/           # KiCad取込用の単色SVG
-└── hardware/         # 型番ごとのKiCadプロジェクト骨格、BOM（回路は未設計）
+└── hardware/         # 型番ごとのKiCad骨格、BOM、04の回路案と簡易モデル
 ```
 
 ## ライセンス
