@@ -17,6 +17,7 @@
 | 図11 | [power_off_input.png](power_off_input.png) | 電源断入力：送信側が10 Vのまま受信側の電源が切れたときの回り込みと、受信側での遮断（Rev.0の設計要求）、V10の上昇の計算 | DESIGN「電源断入力」 | `docs/DESIGN.md`、`hardware/7V34AL04P/al-backfeed.cir` |
 | 図12 | [receiver_cutoff.png](receiver_cutoff.png) | 7V34AL04P 受信側の遮断と放電（比較案）：1入力分の構成、電源が落ちるときの順番、遮断後に残る電圧 | AL04 DESIGN | `hardware/7V34AL04P/DESIGN.md`、`receiver-off.cir` |
 | 図13 | [is04_selector.png](is04_selector.png) | 7V34IS04P 選択段の電圧差と遅延（比較案）：直列抵抗とオン抵抗、0.6 V／1.2 Vの注記、200 ns目標 | IS04 DESIGN | `hardware/7V34IS04P/DESIGN.md`、`selector.cir` |
+| 図14 | [brand.png](brand.png) | 烙印：紋章と型番（基板のシルク）、紋章と社名の銘板（README・表紙）、暗い基板での反転。2026-12-21所有者指示 | README「基板の烙印文字」 | `docs/brand/`、`branding/` |
 
 ## 状態と数値の扱い
 
@@ -25,7 +26,7 @@
 - AL のノイズマージンの目標は、遷移点の窓 T1 = 2.5 ± 0.75 V、T2 = 7.5 ± 0.75 V による各側1.5 V以上です（2026-12-19所有者決定）。図9はCase 2（採用）の簡易モデルの予想、目標の窓、実測欄（未測定）を分けて並べています。
 - 図8の `logic/` は trit-logic の `ec164e0` 時点です。真理値表42行の照合は2026-12-19にNode.js版とPython版で行いました（[照合記録](../datasheets/README.md#真理値の照合記録)）。サブモジュールを更新したとき、または真理値表を変えたときは照合し直します。
 - 図10の部品の遅延は DESIGN に転記した資料の代表値（CD4052B は最大値も）で、条件は DESIGN の表のとおりです。配分案との比較用です。CD4052B の最大値が選択の配分を超えることを図中に示しています。
-- 烙印は場所（点線枠）だけを確保しています。意匠は未決です。
+- 各図の頁頭は烙印です。左上の社名を PenchantManufacture の輪郭、右上をラストラステクニカの紋章（`docs/brand/`）にしました（2026-12-21、それまでは点線枠で場所だけを確保）。図14に烙印の組み方をまとめています。紋章は CC BY-NC 4.0 で、図の CC BY 4.0 の対象に含みません。
 
 ## 2026-12-19の採用決定と2026-12-21の追加検討
 
