@@ -10,7 +10,7 @@
 | 図4 | [al_vs_is.png](al_vs_is.png) | AL と IS の信号の通り道（1 回路分） | SPEC、DESIGN | `docs/DESIGN.md` |
 | 図5 | [al04_cell.png](al04_cell.png) | 7V34AL04P 1 回路分の構成と導通（Rev.0 の採用案：1.45倍増幅・上側V10クランプ・BUF）、入力段3案の比較 | `hardware/7V34AL04P/DESIGN.md` | `hardware/7V34AL04P/DESIGN.md` |
 | 図6 | [timing.png](timing.png) | 伝搬遅延の定義（3値インバータの例） | 各データシート 8 章 | `docs/SPEC.md`、`docs/datasheets/7V34AL04P.md` |
-| 図7 | [part_number.png](part_number.png) | 型番の読み方と独自機能の番号枠 | README、SPEC、データシート一覧 | `docs/SPEC.md` |
+| 図7 | [part_number.png](part_number.png) | 旧版。番号欄を数字だけにし、独自番号の仮予約と欠番を区別する | README、SPECから旧版として参照。Claude Designで改訂待ち | [番号台帳](../LOGIC_NUMBERS.md) |
 | 図8 | [logic_map.png](logic_map.png) | 論理検証用サブモジュール `logic/`（trit-logic）と値・関数の対応、真理値表との照合結果 | README、SPEC | `logic/`、`docs/datasheets/7V34*.md` |
 | 図9 | [al_margin.png](al_margin.png) | 7V34AL04P の遷移点と実効ノイズマージン（遷移点の窓 2.5／7.5 V ± 0.75 V、Case 2 の予想と実測欄）、入力段3案の遷移点 | DESIGN「試作前の判定案」、AL04 DESIGN「入力段の比較」 | `docs/DESIGN.md`、`hardware/7V34AL04P/DESIGN.md` |
 | 図10 | [is_budget.png](is_budget.png) | IS 方式の遅延予算（1,000 ns の配分）と候補部品の典型値・最大値、IS04 の2段選択（比較案） | DESIGN「遅延予算と出力選択」、IS04 DESIGN | `docs/DESIGN.md`、`hardware/7V34IS04P/DESIGN.md` |
