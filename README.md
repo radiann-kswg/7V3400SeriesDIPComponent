@@ -92,11 +92,11 @@ Rev.0で追加した検討は、[電源断入力（図11）](docs/DESIGN.md#電�
 git submodule update --init -- branding/PenchantManufacture
 ```
 
-KiCadの基板エディターでSVGをグラフィックとして `F.SilkS` に取り込み、原寸で字間、1番ピン表示、電源表示との間隔を確認します。烙印は、ラストラステクニカ・インストゥルメントの紋章（[`docs/brand/`](docs/brand/README.md)）と型番を組み合わせます（図14）。紋章の SVG も単色なので、同じ手順で `F.SilkS` に取り込めます。基板上の大きさと位置は基板ごとに決めます（基板にはまだ取り込んでいません）。README の冒頭と資料の表紙には、紋章と社名を並べた[銘板](branding/nameplate/README.md)を使います。
+KiCadの基板エディターでSVGをグラフィックとして `F.SilkS` に取り込み、原寸で字間、1番ピン表示、電源表示との間隔を確認します。烙印は、ラストラステクニカ・インストゥルメントの紋章（[`docs/brand/`](docs/brand/README.md)）と型番を組み合わせます（図14）。紋章の SVG も単色なので、同じ手順で `F.SilkS` に取り込めます。8型番のKiCad骨格には、紋章（DIP14は高さ5 mm、DIP28の900は列の間に高さ4 mm）とPenchantManufactureの型番を塗りのシルクとして取り込みました（[配置](hardware/README.md#シルクの配置)）。部品配置が決まったら大きさと位置を見直します。README の冒頭と資料の表紙には、紋章と社名を並べた[銘板](branding/nameplate/README.md)を使います。
 
 ![図14 烙印（紋章と PenchantManufacture の字）](docs/images/brand.png)
 
-**900は配置の見直しが必要です。** 7V34AL900P・7V34IS900Pの仮の1番・28番パッドが現在の型番位置に重なります。[基板ごとの注意点と配置案](hardware/README.md#シルクの配置) を参照してください。
+**900の型番は左辺に沿って90°回して置きました。** 7V34AL900P・7V34IS900Pは型番が仮の1番・28番パッドに重なっていたため、[配置案](hardware/README.md#シルクの配置)の位置へ移しました。端子・部品配置の決定後に再確認します。
 
 ## 位置づけ
 

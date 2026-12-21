@@ -69,7 +69,7 @@
 ## 基板の烙印文字
 
 - 7V34のPCBには、このリポジトリの `branding/PenchantManufacture/` を字形の正本として使う。[取得方法と見本](README.md#基板の烙印文字) を参照し、未初期化のときだけ取得する。`git submodule status -- branding/PenchantManufacture` とサブモジュール内の `git status --short` で版と変更を確認し、素材の直接編集や自動更新はしない。
-- `src/glyphs/` の輪郭を単色で組版する。数字の `0` は `numeral-zero`（`char_zero_numeral_0030.svg`）を使い、斜線と内縁の隙間が残るか確認する。その他は標準字形を使う。装飾付きPNGの転写は避ける。[型番別SVG](branding/silkscreen/) と対象の型番・AL／ISを照合する。紋章は `docs/brand/` の SVG に決まった（2026-12-21）。基板の `BRAND MARK: TBD` は、大きさと位置を決めて紋章に置き換えるまで残す。
+- `src/glyphs/` の輪郭を単色で組版する。数字の `0` は `numeral-zero`（`char_zero_numeral_0030.svg`）を使い、斜線と内縁の隙間が残るか確認する。その他は標準字形を使う。装飾付きPNGの転写は避ける。[型番別SVG](branding/silkscreen/) と対象の型番・AL／ISを照合する。紋章は `docs/brand/` の SVG に決まった（2026-12-21）。基板の型番と紋章は塗りポリゴンのグループ `PART_NUMBER`・`LT_EMBLEM` として骨格に仮配置してある（[シルクの配置](hardware/README.md#シルクの配置)）。部品配置の決定後に大きさと位置を見直す。
 - `F.SilkS` への配置時は既存の文字との二重印刷を避け、原寸で0とO、1番ピン、電源表示の視認性を確認する。骨格の `VDD_12V`・12 V表記は旧案。確定後にネット・注記・シルクを一括照合する。製造先の線幅・抜き幅・外形とパッドからの離隔を照合し、DRCとシルク・マスクのガーバーで欠けや重なりを点検する。配布時は [出典と変更内容](LICENSE-BRANDING.md) を添える。
 - 烙印は紋章（`docs/brand/` のラストラステクニカのロゴ、CC BY-NC 4.0）と型番を組み合わせる（2026-12-21 所有者指示、[図14](docs/images/brand.png)）。基板上の大きさと位置はまだ決まっていない。README の冒頭と資料の表紙には `branding/nameplate/` の銘板を使う。
 
