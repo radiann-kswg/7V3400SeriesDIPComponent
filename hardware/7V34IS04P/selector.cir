@@ -43,9 +43,10 @@ Vsl sl 0 pwl(0 0 3.045u 0 3.046u 1 5u 1 5.001u 0
 .control
 foreach rlink 1m 1e12
   alterparam link = $rlink
-  foreach limit 0.1 1200 6800
+  foreach limit 0.1 1200 2200 2700 3300 4700 5600 6200 6800 9100
     alterparam rs = $limit
-    foreach ron 60 400
+    * TMUX4053 10V sensitivity. Only Ron varies, not model temperature.
+    foreach ron 60 400 520 550
       alterparam sw = $ron
       reset
       echo Link=$rlink Series=$limit Ron=$ron
