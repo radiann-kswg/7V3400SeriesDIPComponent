@@ -50,7 +50,9 @@ IS方式の内部が二値符号化であることは、データシートにも
 
 ## 型番形式
 
-[改訂前の図7（旧番号枠を含む）](images/part_number.png)　[現行の番号台帳](LOGIC_NUMBERS.md)
+![図7 型番の読み方とロジック番号（番号の状態と番号帯は番号台帳による）](images/part_number.png)
+
+番号ごとの状態・根拠・混同点検は [ロジック番号台帳](LOGIC_NUMBERS.md) にあります。
 
 ```text
 7V34AL04P

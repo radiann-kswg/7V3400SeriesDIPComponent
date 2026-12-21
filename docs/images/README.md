@@ -10,7 +10,7 @@
 | 図4 | [al_vs_is.png](al_vs_is.png) | AL と IS の信号の通り道（1 回路分） | SPEC、DESIGN | `docs/DESIGN.md` |
 | 図5 | [al04_cell.png](al04_cell.png) | 7V34AL04P 1 回路分の構成と導通（Rev.0 の採用案：1.45倍増幅・上側V10クランプ・BUF）、入力段3案の比較 | `hardware/7V34AL04P/DESIGN.md` | `hardware/7V34AL04P/DESIGN.md` |
 | 図6 | [timing.png](timing.png) | 伝搬遅延の定義（3値インバータの例） | 各データシート 8 章 | `docs/SPEC.md`、`docs/datasheets/7V34AL04P.md` |
-| 図7 | [part_number.png](part_number.png) | 旧版。番号欄を数字だけにし、独自番号の仮予約と欠番を区別する | README、SPECから旧版として参照。Claude Designで改訂待ち | [番号台帳](../LOGIC_NUMBERS.md) |
+| 図7 | [part_number.png](part_number.png) | 型番の読み方とロジック番号（番号の決まり、割当済・予約・仮予約・欠番、番号帯） | README、SPEC | [番号台帳](../LOGIC_NUMBERS.md) |
 | 図8 | [logic_map.png](logic_map.png) | 論理検証用サブモジュール `logic/`（trit-logic）と値・関数の対応、真理値表との照合結果 | README、SPEC | `logic/`、`docs/datasheets/7V34*.md` |
 | 図9 | [al_margin.png](al_margin.png) | 7V34AL04P の遷移点と実効ノイズマージン（遷移点の窓 2.5／7.5 V ± 0.75 V、Case 2 の予想と実測欄）、入力段3案の遷移点 | DESIGN「試作前の判定案」、AL04 DESIGN「入力段の比較」 | `docs/DESIGN.md`、`hardware/7V34AL04P/DESIGN.md` |
 | 図10 | [is_budget.png](is_budget.png) | IS 方式の遅延予算（1,000 ns の配分）と候補部品の典型値・最大値、IS04 の2段選択（比較案） | DESIGN「遅延予算と出力選択」、IS04 DESIGN | `docs/DESIGN.md`、`hardware/7V34IS04P/DESIGN.md` |
@@ -20,7 +20,7 @@
 
 ## 状態と数値の扱い
 
-- 図の数値は設計目標・設計案です。実測値・保証値ではありません。2026-12-21（`ad3eff4`）に、2026-12-19の採用決定（`40c7ec6`・`d7a3aa5`・`e9f3039`）に合わせて図1・2・4・5・9・10を改訂し、図11〜13を追加しました。図3・6〜8は見出しの電源表記だけを直しました。
+- 図の数値は設計目標・設計案です。実測値・保証値ではありません。2026-12-21（`ad3eff4`）に、2026-12-19の採用決定（`40c7ec6`・`d7a3aa5`・`e9f3039`）に合わせて図1・2・4・5・9・10を改訂し、図11〜13を追加しました。図3・6・8は見出しの電源表記だけを直しました。図7は同日、[番号台帳](../LOGIC_NUMBERS.md)（`d6457dc`）に合わせて描き直し、旧番号枠（`5M00` など）を除きました。
 - 図中の「未測定」は現在も有効です。VDDの公称値・範囲とISの上下しきい値は再検討中で、図では「参考」「再検討中」と表記しています。
 - AL のノイズマージンの目標は、遷移点の窓 T1 = 2.5 ± 0.75 V、T2 = 7.5 ± 0.75 V による各側1.5 V以上です（2026-12-19所有者決定）。図9はCase 2（採用）の簡易モデルの予想、目標の窓、実測欄（未測定）を分けて並べています。
 - 図8の `logic/` は trit-logic の `ec164e0` 時点です。真理値表42行の照合は2026-12-19にNode.js版とPython版で行いました（[照合記録](../datasheets/README.md#真理値の照合記録)）。サブモジュールを更新したとき、または真理値表を変えたときは照合し直します。
