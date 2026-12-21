@@ -6,9 +6,23 @@ LustrousTechnica 7V34 series: ternary logic ICs as DIP-compatible PCB components
 
 4値系は別規格として [7V4400SeriesDIPComponent](https://github.com/radiann-kswg/7V4400SeriesDIPComponent) で、5値系は [7V5400SeriesDIPComponent](https://github.com/radiann-kswg/7V5400SeriesDIPComponent) で展開します。
 
+## ひと目でわかる 7V34
+
+| 問い | 答え |
+|---|---|
+| どんな部品か | 0 V・5 V・10 V の3段の電圧で、1桁の3値（L／M／H）を表す論理ICです。DIPと同じ足並びの小さな基板で作ります |
+| 何ができるか | 04 インバータ、00 NMIN、02 NMAX、900 表示・入力の4種類を、それぞれAL／ISの2方式で用意します（計8型番）。外部論理の期待値は [真理値表CSV](docs/datasheets/truth-table.csv) が正本です |
+| 2つの方式 | AL は最後まで多値電圧のまま処理し、IS は内部で二値に符号化してから出力で3値に戻します（図4） |
+| 今どこまで | 設計案と簡易モデルの計算までです。KiCadは骨格のみで、試作・実測はまだです |
+| 読む順番 | この README → [仕様概要](docs/SPEC.md)（約束ごと）→ [試作設計](docs/DESIGN.md)（作り方と決定）→ [データシート](docs/datasheets/README.md)（型番ごと） |
+
+![図4 AL と IS の信号の通り道（1 回路分、Rev.0 の採用案）](docs/images/al_vs_is.png)
+
 ## 現在の状態
 
 構想・試作設計段階です。AL04・00・02は1.45倍入力段、線形出力フォロワと内部V10を採用し、上側クランプをV10に接続します。[AL04の入力段・負荷・保護](hardware/7V34AL04P/DESIGN.md) と [IS04の出力選択](hardware/7V34IS04P/DESIGN.md) を簡易モデルで比較しています。KiCadは骨格のみで、試作・実測は未実施です。設計目標や解析値は保証値ではありません。
+
+Rev.0で追加した検討は、[電源断入力（図11）](docs/DESIGN.md#電源断入力)、[AL04の受信側の遮断と放電（図12）](hardware/7V34AL04P/DESIGN.md#受信側の遮断と放電)、[IS04の選択段の電圧差と遅延（図13）](hardware/7V34IS04P/DESIGN.md#選択段の電圧差と遅延) にあります。いずれも比較案で、未実装・未測定です。
 
 ## 電気的仕様の目標
 
@@ -25,7 +39,7 @@ LustrousTechnica 7V34 series: ternary logic ICs as DIP-compatible PCB components
 | 電源ピン | 右上 |
 | GNDピン | 左下 |
 
-図版の電源表記は改訂前のものです。[改訂項目](docs/images/README.md) を参照してください。
+図版の一覧と改訂の記録は [docs/images/README.md](docs/images/README.md) にあります。
 
 ![図1 論理レベルと判定しきい値（IS のしきい値は参考計算、VDD は再検討中）](docs/images/levels.png)
 
