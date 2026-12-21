@@ -1,6 +1,6 @@
 (* 7V34 Rev.0 specification model. Evaluate from the repository root. *)
 Module[{rows, test, states, checks, wrong},
- rows = Rest[Import["docs/datasheets/logic-check.csv", "CSV"]];
+ rows = Rest[Import["docs/datasheets/truth-table.csv", "CSV"]];
  states = {"L", "M", "H"};
  test[row_] := Module[{op, x, p, n, lo, hi, taps, y, count},
    op = StringTake[row[[1]], {7, 8}];

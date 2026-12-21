@@ -72,7 +72,9 @@ LustrousTechnica 7V34 series: ternary logic ICs as DIP-compatible PCB components
 
 ## 論理の定義と検証
 
-論理の定義は、サブモジュール `logic/`（[trit-logic](https://github.com/radiann-kswg/trit-logic)）を参照します。L／M／H は `False`／`None`／`True`（JavaScript では `false`／`null`／`true`）に対応し、04 は `not_`、00（NMIN）は `nand`、02（NMAX）は `nor` と照合します。取得は `git submodule update --init logic` です。
+04・00・02のAL／IS計6型番について、公称定常入力に対する外部論理の期待値は[真理値表CSV](docs/datasheets/truth-table.csv)を正本とします。[型番別データシートの第4章](docs/datasheets/README.md#一覧)は閲覧用の表示、[照合結果](docs/datasheets/logic-check.csv)は検証記録です。
+
+論理演算の照合には、サブモジュール `logic/`（[trit-logic](https://github.com/radiann-kswg/trit-logic)）を参照します。L／M／H は `False`／`None`／`True`（JavaScript では `false`／`null`／`true`）に対応し、04 は `not_`、00（NMIN）は `nand`、02（NMAX）は `nor` と照合します。取得は `git submodule update --init logic` です。
 
 ![図8 論理検証用サブモジュール logic/ と値・関数の対応](docs/images/logic_map.png)
 

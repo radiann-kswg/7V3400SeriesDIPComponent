@@ -1,7 +1,7 @@
 (* IS04 Rev.0. Static switch paths, plus both orders of each two-bit edge.
    Evaluate from the DIP repository root. No assumption about analog timing. *)
 Module[{rows, expected, code, taps, level, states, checks, paths, swap},
- rows = Rest[Import["docs/datasheets/logic-check.csv", "CSV"]];
+ rows = Rest[Import["docs/datasheets/truth-table.csv", "CSV"]];
  expected = Cases[rows, {"7V34IS04P", a_, _, y_, ___} :> {a, y}];
  states = {"L", "M", "H"};
  If[Sort[First /@ expected] =!= Sort[states], Return[$Failed]];

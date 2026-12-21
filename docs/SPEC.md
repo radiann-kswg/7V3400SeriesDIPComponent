@@ -94,7 +94,9 @@ DIPの本数は74x00シリーズと同様に型番から省略します。ピン
 
 ## 論理の定義と検証
 
-論理の定義は、サブモジュール `logic/`（[trit-logic](https://github.com/radiann-kswg/trit-logic)）を参照します。L／M／H は `False`／`None`／`True`（JavaScript では `false`／`null`／`true`）に対応し、04 は `not_`、00（NMIN）は `nand`、02（NMAX）は `nor` と照合します。2026-12-17に、04・00・02のAL／IS計6冊の真理値表42行をPython版の関数と照合し、すべて一致しました。表示・入力インターフェース `900` は論理関数を持たないため対象外です。取得は `git submodule update --init logic` です。
+04・00・02のAL／IS計6型番では、各回路の公称定常入力に対する外部論理の期待値を[真理値表CSV](datasheets/truth-table.csv)で定めます。型番別データシート第4章と図3は表示用、[logic-check.csv](datasheets/logic-check.csv)は検証記録です。列の意味と更新手順は[真理値の照合記録](datasheets/README.md#真理値の照合記録)を参照してください。CSVは電源、しきい値、過渡、実測を定めません。
+
+論理演算の照合には、サブモジュール `logic/`（[trit-logic](https://github.com/radiann-kswg/trit-logic)）を参照します。L／M／H は `False`／`None`／`True`（JavaScript では `false`／`null`／`true`）に対応し、04 は `not_`、00（NMIN）は `nand`、02（NMAX）は `nor` と照合します。2026-12-17に、04・00・02のAL／IS計6冊の真理値表42行をPython版の関数と照合し、すべて一致しました。表示・入力インターフェース `900` は論理関数を持たないため対象外です。取得は `git submodule update --init logic` です。
 
 ![図8 論理検証用サブモジュール logic/ と値・関数の対応](images/logic_map.png)
 
