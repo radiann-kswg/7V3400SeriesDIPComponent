@@ -27,7 +27,7 @@ LustrousTechnica 7V34 series: ternary logic ICs as DIP-compatible PCB components
 
 図版の電源表記は改訂前のものです。[改訂項目](docs/images/README.md) を参照してください。
 
-[旧図1（ISのしきい値と余裕は再検討前の試算）](docs/images/levels.png)
+![図1 論理レベルと判定しきい値（IS のしきい値は参考計算、VDD は再検討中）](docs/images/levels.png)
 
 詳細は [docs/SPEC.md](docs/SPEC.md)、試作設計の方式と決定事項は [docs/DESIGN.md](docs/DESIGN.md)、型番ごとのデータシートは [docs/datasheets/README.md](docs/datasheets/README.md)、KiCadプロジェクトの骨格は [hardware/README.md](hardware/README.md) を参照してください。
 
