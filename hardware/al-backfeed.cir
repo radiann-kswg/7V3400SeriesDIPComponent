@@ -1,0 +1,31 @@
+7V34AL04P/00P/02P Rev.0 - upper clamp injection, isolated rail only
+* INT selected. Supply off, pass device open, no core or op amp paths.
+* Charge the initially discharged rail through N identical inputs at H.
+* Fixed 0.7 V drop is an assumption, not an upper bound on current.
+* 40k feedback divider; optional 20k represents two 10k Vmid resistors.
+.param n=6 rin=220 rmid=1e12
+.temp 25
+Vhigh a 0 10
+Bin a rail I={n*max(0,v(a)-0.7-v(rail))/rin}
+Crail rail 0 10.1u ic=0
+Rfb rail 0 40k
+Rmid rail 0 {rmid}
+.control
+foreach count 1 6 8
+  alterparam n = $count
+  foreach series 220 2200
+    alterparam rin = $series
+    foreach divider 1e12 20000
+      alterparam rmid = $divider
+      reset
+      echo inputs=$count series=$series divider=$divider
+      tran 1u 10m uic
+      meas tran t_1 when v(rail)=1 rise=1
+      meas tran v_1ms find v(rail) at=1m
+      meas tran v_10ms find v(rail) at=10m
+      destroy $curplot
+    end
+  end
+end
+.endc
+.end

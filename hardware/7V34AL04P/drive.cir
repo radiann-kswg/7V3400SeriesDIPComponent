@@ -1,12 +1,16 @@
 7V34AL04P Rev.0 - amplifier/follower timing sensitivity, not a vendor model
-* Six 20ns transitions: LM MH HM ML LH HL. Zero external DC load.
+* Six 20ns transitions: LM MH HM ML LH HL. Mode 2 includes DC loading.
 * G=1.45, ideal 5V pivot. Approximate OPA by a rate-limited 1-pole.
 * 1nF state, gm=0.06283 S/G, Imax=20mA -> 10MHz/G and 20V/us.
-.param vdd=12 cload=100p series=220
+.param vdd=12 cload=100p series=220 fan=0 guard=0
+.param rsw={guard*18+0.001} bleed={guard*56k+(1-guard)*1e12}
 .temp 25
 Vin a 0 pwl(0 0 1u 0 1.02u 5 3u 5 3.02u 10 5u 10 5.02u 5
 + 7u 5 7.02u 0 9u 0 9.02u 10 11u 10 11.02u 0)
-Rin a b {series}
+Rsw a d {rsw}
+Rpd d 0 {bleed}
+Csw d 0 {guard*16p}
+Rin d b {series}
 Cin b 0 11p
 Btarget target 0 V=max(0,min({vdd},5+1.45*(v(b)-5)))
 Bamp 0 x I=max(-20m,min(20m,0.06283/1.45*(v(target)-v(x))))
@@ -27,17 +31,41 @@ Bbuf 0 buf I=max(-20m,min(20m,0.06283*(v(core)-v(buf))))
 Cbuf buf 0 1n
 Ey out 0 buf 0 1
 Rout out y 10
-Cl y 0 {cload}
+* fan=10: ten identical series RC inputs in parallel. The residual
+* capacitance includes fixture and trim. fan=0: original lumped test.
+Cl y 0 {cload-fan*(11p+guard*16p)}
+Rbank y bank {rsw/max(1,fan)}
+Rpull bank 0 {bleed/max(1,fan)}
+Cbank bank 0 {fan*guard*16p}
+Rrx bank rx {series/max(1,fan)}
+Crx rx 0 {fan*11p}
 .control
+* 0: lumped, 1: ten inputs, 2: ten inputs with closed isolation switches
+foreach mode 0 1 2
+  alterparam fan = 0
+  alterparam guard = 0
+  set loads = ( 100p 500p 550p )
+  if $mode > 0
+    alterparam fan = 10
+    set loads = ( 500p )
+  end
+  if $mode = 2
+    * Illustrative only. No charge injection or voltage-dependent Ron.
+    alterparam guard = 1
+  end
+  echo mode=$mode
 foreach rs 220 2200
   alterparam series = $rs
   foreach supply 10.8 12 13.2
     alterparam vdd = $supply
-    foreach cap 100p 500p 550p
+    foreach cap $loads
       alterparam cload = $cap
       reset
       echo series=$rs supply=$supply load=$cap
       tran 1n 13u
+      let iout = abs((v(out)-v(y))/10)
+      meas tran peak max iout
+      meas tran high find v(y) at=8.9u
       meas tran t_lm trig v(a) val=2.5 td=1u rise=1 targ v(y) val=7.5 td=1u fall=1
       meas tran band_lm trig v(a) val=2.5 td=1u rise=1 targ v(y) val=5.25 td=1u fall=1
       meas tran t_mh trig v(a) val=7.5 td=3u rise=1 targ v(y) val=2.5 td=3u fall=1
@@ -53,6 +81,7 @@ foreach rs 220 2200
       destroy $curplot
     end
   end
+end
 end
 .endc
 .end

@@ -15,6 +15,7 @@ LustrousTechnica 7V34 series: ternary logic ICs as DIP-compatible PCB components
 | 項目 | 目標 |
 |---|---|
 | 電源 | [全型番で再検討中](docs/DESIGN.md#電源電圧の再検討)。KiCadに残る12 V表記を給電条件に使わない |
+| 電源断入力 | [Rev.0から送信側が10 Vを維持しても受信側だけで保護する](docs/DESIGN.md#電源断入力)。要求段階、未実装・未測定 |
 | 論理レベル | 0V / 5V / 10V |
 | ISの判定しきい値 | 下側・上側とも未確定 |
 | ALの入力 | 公称0／5／10 Vで評価。実際の遷移点は未測定 |

@@ -1,0 +1,52 @@
+7V34 Rev.0 receiver-side isolation - one lane, illustrative values only
+* A stays high throughout. D is downstream of the switch, B at amplifier.
+* Ramp is an imposed envelope for BOTH protected supplies, not a regulator.
+* Control opens at 10us. Rail decay starts after the chosen hold interval.
+* Probe excess above the envelope. No internal clamps or charge injection.
+.param hold=0 decay=1u pd=56k leak=4u discharge=0
+.temp 25
+Vin a 0 10
+Vok ok 0 pwl(0 0 1u 0 1.001u 1 10u 1 10.001u 0)
+Vrail rail 0 pwl(0 0 0.8u 10 10u 10 {10.001u+hold} 10 {10.001u+hold+decay} 0)
+.model iso sw(ron=18 roff=1e12 vt=0.5 vh=0)
+Siso a d ok 0 iso
+Ileak 0 d {leak}
+Rpd d 0 {pd}
+* Optional local discharge after a 100ns dead time. Remove before decay.
+* Only enabled for hold >= 2us. No power from the external signal assumed.
+Vdis ctl 0 pwl(0 0 10.101u 0 10.102u {discharge}
++ {10u+max(hold,2u)} {discharge} {10.001u+max(hold,2u)} 0)
+Bdis d 0 I={v(ctl)*v(d)/1000}
+Csw d 0 16p
+Rin d b 2200
+Cin b 0 11p
+.control
+foreach active 0 1
+  alterparam discharge = $active
+  set holds = ( 0 2u 8u )
+  if $active = 1
+    set holds = ( 2u 8u )
+  end
+foreach wait $holds
+  alterparam hold = $wait
+  foreach fall 100n 1u 10u
+    alterparam decay = $fall
+    foreach current 90n 4u
+      alterparam leak = $current
+      reset
+      echo hold=$wait fall=$fall current=$current active=$active
+      tran 2n 50u
+      let diff = v(b)-v(rail)
+      let dd = v(d)-v(rail)
+      meas tran b_excess max diff from=10u to=50u
+      meas tran d_excess max dd from=10u to=50u
+      meas tran b_on find v(b) at=9u
+      meas tran b_off find v(b) at=50u
+      meas tran b_early find v(b) at=11u
+      destroy $curplot
+    end
+  end
+end
+end
+.endc
+.end
